@@ -6,7 +6,7 @@ between the PWA and its host app.
 ## Installation
 
 ```sh
-npm install react-native-visit-rn-sdk@6.0.4 @twilio/video-react-native-sdk@3.5.0 react-native-permissions@4.1.5 react-native-webview@^13.16.0
+npm install react-native-visit-rn-sdk@6.0.5 @twilio/video-react-native-sdk@3.5.0 react-native-permissions@4.1.5 react-native-webview@^13.16.0
 ```
 
 `@twilio/video-react-native-sdk`, `react-native-permissions`, and
@@ -20,7 +20,7 @@ that its React and React Native versions are compatible. Use
 allows npm to skip peer-dependency enforcement; the flag does not make
 incompatible native versions compatible.
 
-SDK `6.0.4` requires Node.js `16` or newer, Android API `21` or newer, and an
+SDK `6.0.5` requires Node.js `16` or newer, Android API `21` or newer, and an
 iOS deployment target of `12.4` or newer. React Native and other native
 dependencies may impose higher platform minimums. After installing or changing
 iOS native dependencies, run:
@@ -69,7 +69,7 @@ no WebView.
 exported for host apps that want to type wrappers, refs, callbacks, or event
 payloads.
 
-### Host ↔ Visit PWA events (6.0.4)
+### Host ↔ Visit PWA events (6.0.5)
 
 The event bridge works the same way on Android and iOS. Keep
 `VisitRnSdkView` mounted while the React Native client app displays any
@@ -155,7 +155,7 @@ The Visit PWA sends:
 
 ```js
 window.ReactNativeWebView.postMessage(
-  JSON.stringify({ method: 'CLOSE_VIEW' })
+  JSON.stringify({ method: 'CLOSE_SDK_VIEW' })
 );
 ```
 - Keep `VisitRnSdkView` mounted while external client-app UI is open so
@@ -220,12 +220,12 @@ for this package.
 
 The SDK no longer accepts `cpsid`, `baseUrl`, `errorBaseUrl`, `token`,
 `moduleName`, or `environment`, and it no longer generates magic links
-internally. The current `6.0.4` component props are `ssoLink`,
+internally. The current `6.0.5` component props are `ssoLink`,
 `isLoggingEnabled`, `onEvent`, and `onRequestClose`; its ref exposes `sendEvent`.
 
 ## Video calling
 
-`react-native-visit-rn-sdk@6.0.4` declares
+`react-native-visit-rn-sdk@6.0.5` declares
 [`@twilio/video-react-native-sdk`](https://www.npmjs.com/package/@twilio/video-react-native-sdk)
 `3.5.0` as an exact peer dependency. Install it with the SDK as shown in the
 [Installation](#installation) section.
