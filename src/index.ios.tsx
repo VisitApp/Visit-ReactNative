@@ -57,7 +57,12 @@ const unescapeHTML = (str: string) =>
 
 const VisitRnSdkView = forwardRef<VisitRnSdkViewHandle, VisitRnSdkViewProps>(
   function VisitRnSdkView(
-    { ssoLink = '', isLoggingEnabled = false, onEvent }: VisitRnSdkViewProps,
+    {
+      ssoLink = '',
+      isLoggingEnabled = false,
+      onEvent,
+      onRequestClose,
+    }: VisitRnSdkViewProps,
     ref
   ) {
     const source = typeof ssoLink === 'string' ? ssoLink.trim() : '';
@@ -154,6 +159,15 @@ const VisitRnSdkView = forwardRef<VisitRnSdkViewHandle, VisitRnSdkViewProps>(
           case 'OPEN_PDF':
             if (url) {
               Linking.openURL(url);
+            }
+            break;
+          case 'CLOSE_SDK_VIEW':
+            if (onRequestClose) {
+              onRequestClose();
+            } else if (isLoggingEnabled) {
+              console.warn(
+                'CLOSE_SDK_VIEW received but onRequestClose is not set.'
+              );
             }
             break;
           case 'CLOSE_VIEW':

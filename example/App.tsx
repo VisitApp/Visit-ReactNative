@@ -122,7 +122,7 @@ function Home() {
   );
 }
 
-function VisitPage({route}: VisitPageProps) {
+function VisitPage({route, navigation: hostNavigation}: VisitPageProps) {
   const sdkRef = useRef<VisitRnSdkViewHandle>(null);
 
   return (
@@ -135,6 +135,9 @@ function VisitPage({route}: VisitPageProps) {
               ref={sdkRef}
               ssoLink={route.params.ssoLink}
               isLoggingEnabled
+              onRequestClose={() => {
+                hostNavigation.goBack();
+              }}
               onEvent={(eventName) => {
                 if (eventName === 'INITIATE_PAYMENT') {
                   navigation.navigate('PaymentGateway');

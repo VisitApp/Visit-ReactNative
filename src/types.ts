@@ -22,4 +22,9 @@ export type VisitRnSdkViewProps = {
    * Built-in methods stay internal.
    */
   onEvent?: (eventName: string, properties?: VisitEventProperties) => void;
+  /**
+   * Called when the Visit PWA sends `CLOSE_SDK_VIEW`. The host pops or dismisses
+   * the screen that rendered this component.
+   */
+  onRequestClose?: () => void;
 };

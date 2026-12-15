@@ -48,6 +48,9 @@ const props: VisitRnSdkViewProps = {
       // Open the host payment PWA. Keep VisitRnSdkView mounted.
     }
   },
+  onRequestClose: () => {
+    // Pop the screen that rendered VisitRnSdkView.
+  },
 };
 
 <VisitRnSdkView {...props} ref={sdkRef} />;
@@ -139,6 +142,22 @@ window.sendEventToVisit = function (eventName, properties) {
   contain only whitespace. Messages without a valid event name are ignored.
 - Built-in WebView bridge messages are handled internally. Only messages using
   `method: 'sendEventToHost'` are delivered through `onEvent`.
+- `CLOSE_SDK_VIEW` calls the optional `onRequestClose` prop. The host pops or dismisses the screen that rendered `VisitRnSdkView`.
+
+```tsx
+<VisitRnSdkView
+  ssoLink="<pre-generated SSO link>"
+  onRequestClose={() => navigation.goBack()}
+/>
+```
+
+The Visit PWA sends:
+
+```js
+window.ReactNativeWebView.postMessage(
+  JSON.stringify({ method: 'CLOSE_VIEW' })
+);
+```
 - Keep `VisitRnSdkView` mounted while external client-app UI is open so
   `sdkRef.current` remains available.
 
@@ -202,7 +221,7 @@ for this package.
 The SDK no longer accepts `cpsid`, `baseUrl`, `errorBaseUrl`, `token`,
 `moduleName`, or `environment`, and it no longer generates magic links
 internally. The current `6.0.4` component props are `ssoLink`,
-`isLoggingEnabled`, and `onEvent`; its ref exposes `sendEvent`.
+`isLoggingEnabled`, `onEvent`, and `onRequestClose`; its ref exposes `sendEvent`.
 
 ## Video calling
 
